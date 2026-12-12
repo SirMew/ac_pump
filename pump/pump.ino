@@ -3,10 +3,11 @@
 #define HEART_BEAT_PIN LED_BUILTIN
 #define PUMP_CONTROL_PIN 3 //N-Channel MOSFET
 #define BUZZER_PIN 8 //passive buzzer
+#define WATER_SENSOR_PIN A0
+#define HIGH_WATER_LEVEL 1024
+#define LOW_WATER_LEVEL 250
 
-const unsigned long PERIOD_MS = 60UL * 60UL * 1000UL;  // 60 minutes
-const unsigned long RUN_TIME_MS    =  5UL * 60UL * 1000UL;  // 5 minutes
-
+bool is_pump_on = false;
 
 //timer creation
 Timer<4> timer;
@@ -17,19 +18,18 @@ volatile bool heartbeat(void *){
   return true; // repeat? true
 }
 
-// pump off callback handler
-volatile bool pump_off(void *){
+// pump off
+void pump_off(){
   digitalWrite(PUMP_CONTROL_PIN, LOW);
   buzzer_off();
-  return false;
+  is_pump_on = false;
 }
 
-// pump on callback handler
-volatile bool pump_on(void *){
+// pump on
+void pump_on(){
   digitalWrite(PUMP_CONTROL_PIN, HIGH);
   buzzer_on();
-  timer.in(RUN_TIME_MS, pump_off);
-  return true;
+  is_pump_on = true;
 }
 
 // Passive buzzer
@@ -47,9 +47,15 @@ void setup() {
   pinMode(HEART_BEAT_PIN, OUTPUT);
   pinMode(BUZZER_PIN, OUTPUT);
   timer.every(1000, heartbeat);
-  timer.every(PERIOD_MS, pump_on);
 }
 
 void loop() {
+  //poll water sensor: of water level is high and pump is off call pump_on()
+  if ((analogRead(WATER_SENSOR_PIN) >= HIGH_WATER_LEVEL) && !is_pump_on){
+    pump_on();
+  }
+  if ((analogRead(WATER_SENSOR_PIN) <= LOW_WATER_LEVEL) && is_pump_on){
+    pump_off();
+  }
   timer.tick();
 }
