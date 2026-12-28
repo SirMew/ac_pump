@@ -243,7 +243,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "1.0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -492,7 +492,8 @@
       "Package_TO_SOT_THT"
     ],
     "pinned_symbol_libs": [
-      "pump_lib"
+      "pump_lib",
+      "Connector"
     ]
   },
   "meta": {
@@ -669,7 +670,7 @@
         "uuid": "869aa356-424c-40f8-bb75-4e021c1f5719"
       }
     ],
-    "used_designators": "#PWR1,A1,BC1,J1-4,Q1,tp1",
+    "used_designators": "#PWR1,A1,BC1,DS1,H1-2,J1-6,MSFT1,Q1-2,R1,tp1",
     "variants": []
   },
   "sheets": [
