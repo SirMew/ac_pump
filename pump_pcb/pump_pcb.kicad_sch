@@ -3934,7 +3934,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_BarrelJack:BarrelJack_Horizontal"
 			(at 135.89 58.166 0)
 			(hide yes)
 			(show_name no)
